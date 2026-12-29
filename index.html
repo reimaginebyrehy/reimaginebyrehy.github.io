@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reimagine by Rehy — AI Video Portfolio</title>
+  <meta name="description" content="نمونه‌کارهای ویدیوی هوش مصنوعی رحی؛ تیزر تبلیغاتی، ریلز عمودی و ویدیوی هویت برند. Imagine with Rehy — AI video portfolio: advertising teasers, vertical Reels and brand identity films." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Reimagine by Rehy" />
+  <meta property="og:title" content="Reimagine by Rehy — AI Video Portfolio" />
+  <meta property="og:description" content="نمونه‌کارهای ویدیوی هوش مصنوعی رحی؛ تیزر تبلیغاتی، ریلز عمودی و ویدیوی هویت برند. Imagine with Rehy — AI video portfolio: advertising teasers, vertical Reels and brand identity films." />
+  <meta property="og:image" content="assets/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Rehy in her frog hoodie — Reimagine by Rehy" />
+  <meta property="og:locale" content="fa_IR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Reimagine by Rehy — AI Video Portfolio" />
+  <meta name="twitter:description" content="نمونه‌کارهای ویدیوی هوش مصنوعی رحی؛ تیزر تبلیغاتی، ریلز عمودی و ویدیوی هویت برند. Imagine with Rehy — AI video portfolio: advertising teasers, vertical Reels and brand identity films." />
+  <meta name="twitter:image" content="assets/og-cover.jpg" />
+  <meta name="twitter:image:alt" content="Rehy in her frog hoodie — Reimagine by Rehy" />
+
+  <!-- Google Fonts: Vazirmatn (FA) + Fraunces & Plus Jakarta Sans (EN) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="assets/tailwind.js"></script>
+
+  <style>
+    :root {
+      --teal: #14555A;
+      --teal-deep: #0C393D;
+      --frog: #A8C686;
+      --cream: #F6EBD8;
+      --cream-soft: #FBF5EA;
+      --cream-deep: #EDE0C8;
+      --orange: #E8843C;
+      --brown: #4A2E22;
+      --ochre: #D9B36C;
+      --brown-soft: rgba(74, 46, 34, 0.78);
+      --brown-muted: rgba(74, 46, 34, 0.56);
+      --border-warm: rgba(74, 46, 34, 0.14);
+      --border-strong: rgba(74, 46, 34, 0.26);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--cream); color: var(--brown); }
+    body {
+      margin: 0; min-height: 100vh; background: var(--cream); color: var(--brown);
+      overflow-x: hidden; -webkit-font-smoothing: antialiased; position: relative;
+    }
+    body.prologue-locked { overflow: hidden; height: 100vh; }
+
+    /* Painterly Paper Grain Overlay */
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.04;
+      background-image: radial-gradient(var(--brown) 0.75px, transparent 0.75px);
+      background-size: 18px 18px;
+    }
+    main, header, footer { position: relative; z-index: 2; }
+
+    html[lang="fa"] body { font-family: 'Vazirmatn', system-ui, sans-serif; }
+    html[lang="en"] body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    html[lang="en"] .font-display { font-family: 'Fraunces', Georgia, serif; letter-spacing: -0.02em; }
+    html[lang="fa"] .font-display { font-family: 'Vazirmatn', sans-serif; letter-spacing: -0.015em; }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--cream-deep); }
+    ::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 99px; }
+
+    /* =====================================================================
+       1. FULLSCREEN SCROLL / TOUCHPAD PROLOGUE (OPENS BEFORE MAIN SITE)
+       ===================================================================== */
+    #prologue {
+      position: fixed; inset: 0; z-index: 90;
+      background: radial-gradient(circle at 50% 42%, #1E7077 0%, #14555A 52%, #0B3539 100%);
+      color: var(--cream);
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.9s var(--ease-spring), opacity 0.75s ease;
+      touch-action: none;
+    }
+    #prologue.dismissed {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .prologue-scene {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transform: translateY(36px) scale(0.92); visibility: hidden;
+      transition: opacity 0.65s var(--ease-spring), transform 0.75s var(--ease-spring), visibility 0s linear 0.65s;
+      pointer-events: none;
+    }
+    .prologue-scene.active {
+      opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; visibility: visible;
+      transition: opacity 0.65s var(--ease-spring), transform 0.75s var(--ease-spring), visibility 0s;
+    }
+    .prologue-scene:not(.active) button { display: none; }
+    .prologue-scene.past {
+      opacity: 0; transform: translateY(-36px) scale(0.95);
+    }
+
+    /* =====================================================================
+       2. LIVING REAL CHARACTER ANIMATIONS (ZERO SVG MASCOTS)
+       ===================================================================== */
+    @keyframes aliveBreathe {
+      0%, 100% { transform: translateY(0px) rotate(-1.2deg) scale(1); }
+      50% { transform: translateY(-10px) rotate(1.3deg) scale(1.025); }
+    }
+    @keyframes aliveWave {
+      0%, 100% { transform: translateY(0px) rotate(-1.8deg) scale(1); }
+      50% { transform: translateY(-8px) rotate(2.1deg) scale(1.02); }
+    }
+    @keyframes aliveWalk {
+      0%, 100% { transform: translateY(0px) rotate(-1.2deg); }
+      25% { transform: translateY(-8px) rotate(1.2deg); }
+      50% { transform: translateY(0px) rotate(-0.6deg); }
+      75% { transform: translateY(-8px) rotate(1.4deg); }
+    }
+    @keyframes giftGlow {
+      0%, 100% { opacity: 0.45; transform: scale(0.92); }
+      50% { opacity: 0.95; transform: scale(1.16); }
+    }
+    @keyframes popSpring {
+      0% { transform: scale(0.72) rotate(-7deg); opacity: 0; }
+      65% { transform: scale(1.08) rotate(2.5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.65) rotate(0deg); opacity: 0.55; }
+      50% { transform: scale(1.2) rotate(18deg); opacity: 1; }
+    }
+    @keyframes wheelHint {
+      0%, 100% { transform: translateY(0); opacity: 1; }
+      60% { transform: translateY(9px); opacity: 0.25; }
+    }
+    @keyframes blobFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(18px, -16px) scale(1.06); }
+      100% { transform: translate(-14px, 14px) scale(0.96); }
+    }
+
+    .anim-breathe { animation: aliveBreathe 4.2s ease-in-out infinite; }
+    .anim-wave    { animation: aliveWave 2.9s ease-in-out infinite; }
+    .anim-walk    { animation: aliveWalk 2.1s ease-in-out infinite; }
+    .anim-pop     { animation: popSpring 0.48s var(--ease-bounce) forwards; }
+    .anim-spin    { animation: spinSlow 28s linear infinite; }
+    .anim-twinkle { animation: twinkle 2.6s ease-in-out infinite; }
+
+    .blob {
+      position: absolute; border-radius: 50%; filter: blur(55px);
+      pointer-events: none; z-index: 0; animation: blobFloat 14s ease-in-out infinite alternate;
+    }
+
+    .word-rotate {
+      display: inline-block;
+      transition: transform 0.42s var(--ease-spring), opacity 0.32s ease;
+    }
+    .word-rotate.out { opacity: 0; transform: translateY(-10px) scale(0.96); }
+
+    .sparkle-particle {
+      position: absolute; pointer-events: none; font-size: 18px;
+      animation: sparkleFly 0.9s var(--ease-spring) forwards; z-index: 30;
+    }
+    @keyframes sparkleFly {
+      0% { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(45deg); opacity: 0; }
+    }
+
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s var(--ease-spring), transform 0.7s var(--ease-spring); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* =====================================================================
+       3. COMPONENTS (BUTTONS, CARDS, PORTFOLIO GRID, MODALS)
+       ===================================================================== */
+    .btn-orange {
+      background: var(--orange); color: var(--cream-soft);
+      box-shadow: 0 10px 24px -8px rgba(232, 132, 60, 0.55);
+      transition: transform 0.28s var(--ease-bounce), box-shadow 0.28s ease, background 0.25s ease;
+    }
+    .btn-orange:hover { transform: translateY(-2px) scale(1.02); background: #df772e; box-shadow: 0 14px 28px -8px rgba(232, 132, 60, 0.7); }
+    .btn-teal {
+      background: var(--teal); color: var(--cream);
+      transition: transform 0.28s var(--ease-bounce), background 0.25s ease;
+    }
+    .btn-teal:hover { background: var(--teal-deep); transform: translateY(-2px); }
+    .btn-outline-warm {
+      border: 1.5px solid var(--border-strong); color: var(--brown);
+      background: rgba(251, 245, 234, 0.72); transition: all 0.25s var(--ease-spring);
+    }
+    .btn-outline-warm:hover { border-color: var(--teal); background: var(--cream-soft); transform: translateY(-2px); }
+
+    .stage-card {
+      background: var(--cream-soft); border: 1.5px solid var(--border-warm);
+      border-radius: 26px; transition: all 0.4s var(--ease-spring); cursor: pointer;
+    }
+    .stage-card:hover { transform: translateY(-4px); border-color: var(--ochre); }
+    .stage-card.active-stage {
+      border-color: var(--orange); background: #FFFDF8;
+      box-shadow: 0 20px 44px -18px rgba(20, 85, 90, 0.24), 0 0 0 3px rgba(232, 132, 60, 0.16);
+      transform: translateY(-6px);
+    }
+
+    .portfolio-grid {
+      display: grid; grid-template-columns: 1fr; grid-auto-flow: dense; gap: 1.5rem; align-items: start;
+    }
+    @media (min-width: 640px) {
+      .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+      .card-wide { grid-column: span 2; }
+    }
+    @media (min-width: 1024px) {
+      .portfolio-grid { grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+      .card-wide { grid-column: span 2; }
+    }
+
+    .video-card {
+      border-radius: 24px; overflow: hidden; background: var(--cream-soft);
+      border: 1.5px solid var(--border-warm); cursor: pointer;
+      transition: transform 0.4s var(--ease-spring), box-shadow 0.4s var(--ease-spring), border-color 0.3s ease;
+    }
+    .video-card:hover { transform: translateY(-6px); border-color: var(--teal); box-shadow: 0 22px 44px -20px rgba(20, 85, 90, 0.35); }
+    .ratio-9-16 { aspect-ratio: 9 / 16; }
+    .ratio-16-9 { aspect-ratio: 16 / 9; }
+    .ratio-6-5 { aspect-ratio: 674 / 560; }
+
+    /* Download deterrents: no long-press save callout on videos / project posters */
+    video, .project-poster {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .video-thumb-ambient {
+      position: absolute; inset: -20%; filter: blur(36px); opacity: 0.9;
+      transition: transform 0.7s var(--ease-spring);
+    }
+    .video-card:hover .video-thumb-ambient { transform: scale(1.12) rotate(3deg); }
+
+    .filter-pill {
+      border: 1.5px solid var(--border-warm); color: var(--brown-soft);
+      background: var(--cream-soft); transition: all 0.25s ease;
+    }
+    .filter-pill:hover { border-color: var(--teal); color: var(--teal); }
+    .filter-pill.active { background: var(--teal); color: var(--cream); border-color: var(--teal); }
+
+    .modal-backdrop { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity 0.3s ease, visibility 0s linear 0.3s; }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; visibility: visible; transition: opacity 0.3s ease, visibility 0s; }
+    .modal-panel { transform: translateY(20px) scale(0.97); transition: transform 0.4s var(--ease-spring); }
+    .modal-backdrop.open .modal-panel { transform: translateY(0) scale(1); }
+
+    .toast-box { transform: translate(-50%, 24px); opacity: 0; pointer-events: none; transition: all 0.35s var(--ease-spring); }
+    .toast-box.show { transform: translate(-50%, 0); opacity: 1; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body class="prologue-locked">
+
+  <!-- ======================================================================
+       0. INTERACTIVE SCROLL / TOUCHPAD PROLOGUE (OPENS BEFORE MAIN SITE)
+       ====================================================================== -->
+  <section id="prologue" aria-label="Intro Story">
+    <!-- Prologue Top Bar -->
+    <div class="max-w-7xl w-full mx-auto px-5 pt-5 flex items-center justify-between relative z-20">
+      <div class="flex items-center gap-2.5">
+        <img id="prologue-avatar" alt="Rehy" class="w-10 h-10 rounded-full object-cover border-2 shadow-md" style="border-color: var(--frog);" />
+        <div class="leading-tight">
+          <div class="text-sm sm:text-base font-extrabold font-display">Reimagine <span style="color: var(--frog);">by Rehy</span></div>
+          <div class="text-[10px] opacity-75">Imagine with Rehy</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button id="prologue-lang" type="button"
+                class="px-3.5 py-1.5 rounded-full text-xs font-bold border cursor-pointer transition hover:bg-white/15"
+                style="border-color: rgba(246,235,216,0.32); background: rgba(246,235,216,0.1);">
+          فارسی | EN
+        </button>
+        <button id="prologue-skip" type="button"
+                class="px-4 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition hover:scale-105"
+                style="background: var(--orange); color: white;"></button>
+      </div>
+    </div>
+
+    <!-- Center 5-Scene Animated Character Stage -->
+    <div class="relative flex-1 w-full max-w-6xl mx-auto px-5 flex items-center justify-center">
+      <div id="prologue-scenes" class="relative w-full h-[70vh] min-h-[460px]"></div>
+    </div>
+
+    <!-- Bottom Scroll / Touchpad Hint & Step Controls -->
+    <div class="max-w-4xl w-full mx-auto px-5 pb-6 flex flex-col items-center gap-3 relative z-20">
+      <div id="prologue-dots" class="flex items-center gap-2"></div>
+      <div class="flex items-center gap-3 text-xs font-semibold opacity-90">
+        <span class="w-5 h-8 rounded-full border-2 flex justify-center pt-1.5" style="border-color: rgba(246,235,216,0.7);">
+          <span class="w-1 h-2 rounded-full" style="background: var(--orange); animation: wheelHint 1.5s infinite;"></span>
+        </span>
+        <span id="prologue-hint"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       1. FLOATING HEADER / NAVBAR
+       ====================================================================== -->
+  <header class="fixed top-3 inset-x-3 sm:top-4 sm:inset-x-6 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 rounded-full border shadow-sm flex items-center justify-between gap-3"
+         style="background: rgba(251, 245, 234, 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--border-warm);">
+
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <img id="nav-avatar" alt="Rehy" class="w-10 h-10 rounded-full object-cover shrink-0 border-2 transition-transform duration-300 group-hover:rotate-6"
+             style="border-color: var(--teal);" />
+        <div class="leading-tight">
+          <div class="text-sm sm:text-base font-extrabold font-display tracking-tight" style="color: var(--brown);">
+            Reimagine <span style="color: var(--teal);">by Rehy</span>
+          </div>
+          <div id="nav-slogan" class="text-[11px] font-medium hidden sm:block" style="color: var(--brown-muted);"></div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold" style="color: var(--brown-soft);">
+        <a href="#journey" id="nav-journey" class="hover:text-[#14555A] transition-colors"></a>
+        <a href="#portfolio" id="nav-portfolio" class="hover:text-[#14555A] transition-colors"></a>
+        <a href="#about" id="nav-about" class="hover:text-[#14555A] transition-colors"></a>
+        <a href="#contact" id="nav-contact" class="hover:text-[#14555A] transition-colors"></a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="replay-intro" type="button"
+                class="h-10 px-3.5 rounded-full border font-bold text-xs hidden sm:inline-flex items-center gap-1.5 cursor-pointer transition hover:scale-105"
+                style="border-color: var(--border-strong); color: var(--teal); background: var(--cream-soft);"></button>
+        <button id="lang-toggle" type="button" aria-label="Switch Language"
+                class="h-10 px-4 rounded-full font-bold text-xs flex items-center gap-1.5 cursor-pointer transition hover:scale-105"
+                style="background: var(--teal); color: var(--cream);">
+          <span id="lang-fa">فارسی</span>
+          <span class="opacity-50">|</span>
+          <span id="lang-en">EN</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         2. HERO SECTION — LIVING REAL REHY PORTRAIT + 2.5D MOUSE PARALLAX
+         ==================================================================== -->
+    <section id="hero" class="relative min-h-screen flex flex-col justify-center pt-28 pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <div class="blob w-72 h-72 sm:w-96 sm:h-96 -top-10 -start-16 opacity-30" style="background: var(--frog);"></div>
+      <div class="blob w-80 h-80 sm:w-[440px] sm:h-[440px] top-1/3 -end-20 opacity-20" style="background: var(--teal); animation-delay: -5s;"></div>
+      <div class="blob w-64 h-64 bottom-10 start-1/4 opacity-25" style="background: var(--orange); animation-delay: -9s;"></div>
+
+      <div class="max-w-7xl mx-auto w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <!-- Headline & Copy -->
+        <div class="lg:col-span-7 text-center lg:text-start">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-6 border"
+               style="background: rgba(168, 198, 134, 0.32); border-color: rgba(20, 85, 90, 0.2); color: var(--teal);">
+            <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--orange);"></span>
+            <span id="hero-eyebrow"></span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold font-display leading-[1.28] mb-6" style="color: var(--brown);">
+            <span id="hero-prefix" class="block"></span>
+            <span class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 mt-1">
+              <span id="hero-mid"></span>
+              <span id="hero-rotating" class="word-rotate px-3.5 py-1 rounded-2xl inline-block"
+                    style="background: var(--teal); color: var(--cream);"></span>
+            </span>
+          </h1>
+
+          <p id="hero-subtitle" class="text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8" style="color: var(--brown-soft);"></p>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
+            <a href="#portfolio" id="hero-cta-portfolio" class="btn-orange px-7 py-3.5 rounded-full text-sm sm:text-base font-bold inline-flex items-center gap-2"></a>
+            <button id="hero-cta-replay" type="button" class="btn-outline-warm px-6 py-3.5 rounded-full text-sm sm:text-base font-bold inline-flex items-center gap-2 cursor-pointer"></button>
+          </div>
+        </div>
+
+        <!-- Living Real Character Stage -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center">
+          <div id="hero-rehy-stage" class="relative w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 flex items-center justify-center cursor-pointer select-none group">
+
+            <!-- Floating Speech Bubble with Real Transparent Reaction Sticker -->
+            <div class="absolute -top-5 start-0 z-20 flex items-center gap-2.5 px-3.5 py-2 rounded-2xl shadow-lg border max-w-[265px]"
+                 style="background: var(--cream-soft); border-color: var(--orange); color: var(--brown);">
+              <img id="hero-reaction-img" alt="Rehy mood" class="w-12 h-12 object-contain shrink-0" />
+              <span id="hero-speech" class="text-xs sm:text-sm font-bold leading-snug"></span>
+            </div>
+
+            <!-- Rotating Deep-Teal Painterly Dashed Ring -->
+            <div class="absolute inset-2 rounded-full border-2 border-dashed opacity-45 anim-spin pointer-events-none"
+                 style="border-color: var(--teal);"></div>
+
+            <!-- Breathing Warm Aura -->
+            <div class="absolute inset-6 rounded-full opacity-55 pointer-events-none"
+                 style="background: radial-gradient(circle, rgba(232,132,60,0.42) 0%, rgba(217,179,108,0.22) 55%, transparent 75%); filter: blur(18px);"></div>
+
+            <!-- Twinkling Accent Sparkles -->
+            <span class="anim-twinkle absolute top-10 start-4 text-xl pointer-events-none select-none" style="color: var(--orange);">✦</span>
+            <span class="anim-twinkle absolute top-14 end-5 text-lg pointer-events-none select-none" style="color: var(--teal); animation-delay: -1s;">✦</span>
+            <span class="anim-twinkle absolute bottom-12 end-4 text-base pointer-events-none select-none" style="color: var(--ochre); animation-delay: -1.8s;">✦</span>
+
+            <!-- 2.5D Mouse-Parallax Wrapper + Real Portrait Cutout -->
+            <div id="hero-parallax-wrap" class="relative z-10 w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 transition-transform duration-200 ease-out">
+              <img id="hero-portrait-img" alt="Rehy Character"
+                   class="w-full h-full object-contain anim-breathe drop-shadow-xl" />
+            </div>
+          </div>
+          <p id="hero-tap-hint" class="text-xs font-semibold mt-2 opacity-75" style="color: var(--teal);"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. INTERACTIVE STORYTELLING JOURNEY (4 REAL ANIMATED POSES)
+         ==================================================================== -->
+    <section id="journey" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span id="journey-eyebrow" class="inline-block px-3.5 py-1 rounded-full text-xs font-bold mb-3"
+                style="background: rgba(20, 85, 90, 0.12); color: var(--teal);"></span>
+          <h2 id="journey-heading" class="text-2xl sm:text-4xl font-extrabold font-display mb-4" style="color: var(--brown);"></h2>
+          <p id="journey-sub" class="text-sm sm:text-base leading-relaxed" style="color: var(--brown-soft);"></p>
+        </div>
+
+        <div id="journey-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6"></div>
+
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-4 reveal">
+          <button id="journey-next-btn" type="button" class="btn-teal px-6 py-3 rounded-full text-sm font-bold inline-flex items-center gap-2 cursor-pointer"></button>
+          <span id="journey-step-counter" dir="ltr" class="text-xs font-bold px-3.5 py-1.5 rounded-full border"
+                style="border-color: var(--border-warm); color: var(--brown-muted);"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. 13-PROJECT VIDEO PORTFOLIO (9:16 REELS & HORIZONTAL)
+         ==================================================================== -->
+    <section id="portfolio" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative" style="background: rgba(237, 224, 200, 0.45);">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <span id="portfolio-eyebrow" class="text-xs font-extrabold uppercase tracking-wider block mb-2" style="color: var(--orange);"></span>
+            <h2 id="portfolio-heading" class="text-2xl sm:text-4xl font-extrabold font-display" style="color: var(--brown);"></h2>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+            <div id="category-filters" class="flex flex-wrap items-center gap-2"></div>
+            <div id="ratio-filters" class="flex items-center gap-1 p-1 rounded-full border self-start"
+                 style="background: var(--cream-soft); border-color: var(--border-warm);"></div>
+          </div>
+        </div>
+
+        <div id="portfolio-grid" class="portfolio-grid"></div>
+
+        <div id="portfolio-empty" class="hidden py-16 text-center rounded-3xl border" style="background: var(--cream-soft); border-color: var(--border-warm);">
+          <p id="portfolio-empty-text" class="text-sm font-semibold" style="color: var(--brown-soft);"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. ABOUT REHY & LIVE 8-EXPRESSION REAL MOOD BOARD
+         ==================================================================== -->
+    <section id="about" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto reveal">
+        <div class="rounded-[32px] p-6 sm:p-10 lg:p-14 relative overflow-hidden shadow-xl"
+             style="background: var(--teal); color: var(--cream);">
+          <div class="absolute -top-20 -end-20 w-72 h-72 rounded-full opacity-15 pointer-events-none" style="background: var(--frog);"></div>
+          <div class="absolute -bottom-24 -start-16 w-72 h-72 rounded-full opacity-15 pointer-events-none" style="background: var(--orange);"></div>
+
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-6 space-y-5">
+              <span id="about-eyebrow" class="inline-block px-3.5 py-1 rounded-full text-xs font-bold"
+                    style="background: rgba(168, 198, 134, 0.22); color: var(--frog);"></span>
+              <h2 id="about-heading" class="text-2xl sm:text-4xl font-extrabold font-display leading-tight"></h2>
+              <p id="about-p1" class="text-sm sm:text-base leading-relaxed opacity-90"></p>
+              <p id="about-p2" class="text-sm sm:text-base leading-relaxed opacity-85"></p>
+
+              <!-- Real Walking Pose with Frog Tote Bag -->
+              <div class="pt-2 flex items-center gap-4">
+                <img id="about-walk-img" alt="Rehy Walking" class="w-28 h-36 object-contain anim-walk shrink-0" />
+                <p id="about-walk-note" class="text-xs sm:text-sm leading-relaxed opacity-90"></p>
+              </div>
+            </div>
+
+            <!-- Interactive 8-Expression Real Sticker Mood Board -->
+            <div class="lg:col-span-6">
+              <div class="rounded-3xl p-5 sm:p-6 border" style="background: rgba(12, 57, 61, 0.78); border-color: rgba(246, 235, 216, 0.18);">
+                <div class="flex items-center gap-4 mb-5">
+                  <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full flex items-center justify-center shrink-0 p-1"
+                       style="background: radial-gradient(circle, rgba(246,235,216,0.22), transparent 72%);">
+                    <img id="mood-big-img" alt="Rehy Expression" class="w-full h-full object-contain drop-shadow-lg" />
+                  </div>
+                  <div class="min-w-0">
+                    <h3 id="mood-title" class="text-xs font-bold mb-1" style="color: var(--ochre);"></h3>
+                    <div id="mood-name" class="text-lg font-extrabold font-display mb-1"></div>
+                    <p id="mood-message" class="text-xs sm:text-sm leading-relaxed opacity-90"></p>
+                  </div>
+                </div>
+
+                <div id="mood-grid" class="grid grid-cols-4 gap-2.5"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. CONTACT & COLLABORATION SECTION
+         ==================================================================== -->
+    <section id="contact" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start reveal">
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span id="contact-eyebrow" class="text-xs font-extrabold uppercase tracking-wider block mb-2" style="color: var(--orange);"></span>
+              <h2 id="contact-heading" class="text-2xl sm:text-4xl font-extrabold font-display mb-4" style="color: var(--brown);"></h2>
+              <p id="contact-desc" class="text-sm sm:text-base leading-relaxed" style="color: var(--brown-soft);"></p>
+            </div>
+
+            <a id="contact-ig-link" href="#" target="_blank" rel="noopener noreferrer"
+               class="flex items-center justify-between p-5 rounded-2xl border transition-all hover:-translate-y-1"
+               style="background: var(--cream-soft); border-color: var(--border-warm);">
+              <div class="flex items-center gap-3.5">
+                <span class="w-12 h-12 rounded-2xl flex items-center justify-center text-white" style="background: var(--orange);">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </span>
+                <div>
+                  <div id="contact-ig-label" class="text-xs font-semibold" style="color: var(--brown-muted);"></div>
+                  <div id="contact-ig-handle" class="text-base font-extrabold" dir="ltr" style="color: var(--brown);"></div>
+                </div>
+              </div>
+              <span class="text-lg font-bold" style="color: var(--teal);">↗</span>
+            </a>
+
+            <a id="contact-behance-link" href="https://www.behance.net/reimaginebyrehy" target="_blank" rel="noopener noreferrer"
+               class="flex items-center justify-between p-5 rounded-2xl border transition-all hover:-translate-y-1"
+               style="background: var(--cream-soft); border-color: var(--border-warm);">
+              <div class="flex items-center gap-3.5">
+                <span class="w-12 h-12 rounded-2xl flex items-center justify-center text-white text-lg font-extrabold" dir="ltr" style="background: var(--teal);">Bē</span>
+                <div>
+                  <div id="contact-behance-label" class="text-xs font-semibold" style="color: var(--brown-muted);"></div>
+                  <div class="text-base font-extrabold" dir="ltr" style="color: var(--brown);">behance.net/reimaginebyrehy</div>
+                </div>
+              </div>
+              <span class="text-lg font-bold" style="color: var(--teal);">↗</span>
+            </a>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="p-6 sm:p-8 rounded-3xl border space-y-5 shadow-sm"
+                  style="background: var(--cream-soft); border-color: var(--border-warm);">
+              <h3 id="dm-title" class="text-lg sm:text-xl font-extrabold font-display" style="color: var(--brown);"></h3>
+              <p id="dm-text" class="text-sm sm:text-base leading-relaxed" style="color: var(--brown-soft);"></p>
+              <a id="contact-dm-link" href="https://ig.me/m/reimagine.by.rehy" target="_blank" rel="noopener noreferrer"
+                 class="btn-orange w-full py-3.5 px-6 rounded-full text-sm sm:text-base font-extrabold inline-flex items-center justify-center gap-2 text-center">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                <span id="dm-btn"></span>
+              </a>
+              <p class="text-center text-sm font-bold" dir="ltr" style="color: var(--teal);">@reimagine.by.rehy</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-8 px-4 sm:px-6 lg:px-8 border-t" style="border-color: var(--border-warm);">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-medium" style="color: var(--brown-muted);">
+      <p id="footer-copy"></p>
+      <p class="font-bold" style="color: var(--teal);">Imagine with Rehy ✨</p>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       PROJECT DETAIL LIGHTBOX MODAL (9:16 & HORIZONTAL + LOCAL VIDEO PREVIEW)
+       ====================================================================== -->
+  <div id="project-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-md" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-panel relative w-full max-w-5xl max-h-[92vh] rounded-3xl overflow-hidden flex flex-col lg:flex-row shadow-2xl border"
+         style="background: var(--cream-soft); border-color: var(--border-strong);">
+
+      <button id="modal-close" type="button" aria-label="Close"
+        class="absolute top-3.5 end-3.5 z-20 w-10 h-10 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center cursor-pointer">
+        ✕
+      </button>
+
+      <div class="lg:w-7/12 flex flex-col items-center justify-center p-4 sm:p-6 relative min-h-[290px]" style="background: #0F2F33;">
+        <div id="modal-video-frame" class="relative flex items-center justify-center overflow-hidden rounded-2xl bg-black/40 border border-white/15">
+          <video id="modal-video-player" class="hidden w-full h-full object-contain" controls playsinline preload="metadata" controlsList="nodownload noremoteplayback" disablepictureinpicture></video>
+          <div id="modal-placeholder" class="w-full h-full relative flex flex-col items-center justify-center p-6 text-center">
+            <div id="modal-placeholder-bg" class="video-thumb-ambient"></div>
+            <div class="relative z-10 flex flex-col items-center gap-2.5 text-white">
+              <span id="modal-placeholder-ratio" class="px-3 py-1 rounded-full bg-black/35 text-xs font-mono"></span>
+              <h4 id="modal-placeholder-title" class="text-lg sm:text-2xl font-extrabold font-display"></h4>
+              <p id="modal-placeholder-hint" class="text-xs text-white/80 max-w-xs"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full mt-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span id="modal-video-status" class="text-white/75"></span>
+          <label id="modal-upload-wrap" for="local-video-input"
+            class="px-4 py-2 rounded-full font-bold cursor-pointer transition-transform hover:scale-105 inline-flex items-center gap-2"
+            style="background: var(--orange); color: white;">
+            <span>▶</span>
+            <span id="modal-upload-label"></span>
+          </label>
+          <input id="local-video-input" type="file" accept="video/mp4,video/quicktime,video/webm,video/*" class="hidden" />
+        </div>
+      </div>
+
+      <div class="lg:w-5/12 flex flex-col max-h-[48vh] lg:max-h-[92vh] overflow-y-auto p-6 sm:p-8 space-y-5">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-bold mb-1.5" style="color: var(--teal);">
+            <span id="modal-id"></span>
+            <span>•</span>
+            <span id="modal-cat"></span>
+          </div>
+          <h3 id="modal-title" class="text-2xl font-extrabold font-display mb-3" style="color: var(--brown);"></h3>
+          <div id="modal-tags" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="space-y-4 pt-4 border-t" style="border-color: var(--border-warm);">
+          <div>
+            <h4 id="m-lbl-about" class="text-xs font-extrabold uppercase mb-1" style="color: var(--orange);"></h4>
+            <p id="m-txt-about" class="text-sm leading-relaxed" style="color: var(--brown-soft);"></p>
+          </div>
+          <div>
+            <h4 id="m-lbl-idea" class="text-xs font-extrabold uppercase mb-1" style="color: var(--orange);"></h4>
+            <p id="m-txt-idea" class="text-sm leading-relaxed" style="color: var(--brown-soft);"></p>
+          </div>
+          <div>
+            <h4 id="m-lbl-identity" class="text-xs font-extrabold uppercase mb-1" style="color: var(--orange);"></h4>
+            <p id="m-txt-identity" class="text-sm leading-relaxed" style="color: var(--brown-soft);"></p>
+          </div>
+        </div>
+
+        <div class="pt-4 mt-auto border-t flex items-center justify-between gap-3" style="border-color: var(--border-warm);">
+          <button id="modal-prev" type="button" class="btn-outline-warm px-4 py-2 rounded-full text-xs font-bold cursor-pointer"></button>
+          <button id="modal-next" type="button" class="btn-outline-warm px-4 py-2 rounded-full text-xs font-bold cursor-pointer"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-box fixed left-1/2 z-50 px-5 py-3 rounded-full shadow-xl text-xs sm:text-sm font-bold"
+       style="background: var(--teal); color: var(--cream); bottom: calc(1.5rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));">
+    <span id="toast-text"></span>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. SITE_CONFIG — Edit text, contact details, or video URLs anytime here!
+       ========================================================================= */
+    const SITE_CONFIG = {
+      brand: {
+        name: "Reimagine by Rehy",
+        slogan: "Imagine with Rehy",
+        instagramHandle: "@reimagine.by.rehy",
+        instagramUrl: "https://www.instagram.com/reimagine.by.rehy",
+        instagramDmUrl: "https://ig.me/m/reimagine.by.rehy",
+        behanceUrl: "https://www.behance.net/reimaginebyrehy"
+      },
+
+      ui: {
+        fa: {
+          prologue: {
+            skip: "ورود به سایت ←",
+            hint: "با اسکرول موس، دو انگشت روی تاچ‌پد یا لمس صفحه حرکت کن",
+            enterBtn: "ورود به دنیای رحی ✨",
+            scenes: [
+              { pose: "wave", anim: "anim-wave", badge: "۰۱ • سلام!", title: "سلام! من رحی‌ام...", sub: "خوش اومدی به جایی که ایده‌های برندت جون می‌گیرن." },
+              { pose: "sketchbook", anim: "anim-breathe", badge: "۰۲ • خیال‌پردازی", title: "رویاها اینجا فقط توی خیال نمی‌مونن...", sub: "از اولین جرقه و اسکچ خام، داستان اختصاصی برندت رو کشف می‌کنیم." },
+              { pose: "moodboard", anim: "anim-breathe", badge: "۰۳ • فکر و برنامه‌ریزی", title: "دقیق فکر می‌شن و هویت می‌گیرن", sub: "رنگ، ریتم و DNA برندت رو تبدیل به استوری‌بورد حرفه‌ای می‌کنیم." },
+              { pose: "laptop", anim: "anim-breathe", badge: "۰۴ • جادوی هوش مصنوعی", title: "فریم به فریم با AI زنده می‌شن", sub: "کارگردانی خلاقانه کنار ابزارهای روز هوش مصنوعی برای ویدیوهای ماندگار." },
+              { pose: "gift", anim: "anim-breathe", badge: "۰۵ • Imagine with Rehy", title: "آماده‌ای واقعیتِ درخشان رو ببینی؟", sub: "یک اسکرول دیگه بزن یا دکمه پایین رو لمس کن تا وارد سایت بشی!", final: true }
+            ]
+          },
+          nav: { slogan: "Imagine with Rehy", journey: "داستان ما", portfolio: "نمونه‌کارها", about: "درباره رحی", contact: "تماس", replay: "مقدمه انیمیشنی ✨" },
+          hero: {
+            eyebrow: "Reimagine by Rehy • استودیو ویدیوی هوش مصنوعی",
+            prefix: "با رحی، رویاها فقط در خیال نمی‌مونن...",
+            mid: "اینجا",
+            rotatingWords: ["فکر می‌شن", "برنامه‌ریزی می‌شن", "به واقعیت می‌پیوندن"],
+            subtitle: "«Imagine with Rehy» — اینجا ایده‌های برندت شکل می‌گیرن، کارگردانی می‌شن و با جادوی هوش مصنوعی به ویدیوهای واقعی و ماندگار تبدیل می‌شن.",
+            ctaPortfolio: "مشاهده نمونه‌کارها",
+            ctaReplay: "پخش مجدد مقدمه انیمیشنی",
+            tapHint: "روی رحی کلیک یا تاچ کن تا واکنش واقعیش رو ببینی ✨",
+            speeches: [
+              "سلام! من رحی‌ام، آماده‌ای رویاهاتو بسازیم؟ ✨",
+              "با هوش مصنوعی، ایده‌های برندت زنده می‌شن! 🎬",
+              "چه ایده‌ای توی سرته؟ برام بفرست! 💡",
+              "Imagine with Rehy — از خیال تا واقعیت! 🧡"
+            ]
+          },
+          journey: {
+            eyebrow: "سفر خلاقیت با رحی",
+            heading: "چطور رویاهات با رحی واقعی می‌شن؟",
+            sub: "روی هر مرحله کلیک کن تا ببینی چطور یه جرقه ساده تبدیل به ویدیوی اختصاصی برندت می‌شه.",
+            nextBtn: "مرحله بعد ←",
+            steps: [
+              { num: "۰۱", pose: "sketchbook", title: "خیال و جرقه", tag: "Imagine", desc: "اولش فقط یه حس یا یه رویاست؛ با هم می‌شینیم، خیال‌پردازی می‌کنیم و ایده خام رو کشف می‌کنیم." },
+              { num: "۰۲", pose: "moodboard", title: "فکر و برنامه‌ریزی", tag: "Plan & Brand DNA", desc: "اینجا بی‌هدف کاری انجام نمی‌شه؛ هویت برندت تحلیل می‌شه، استوری‌بورد چیده می‌شه و نقشه راه دقیق طراحی می‌شه." },
+              { num: "۰۳", pose: "laptop", title: "جادوی هوش مصنوعی", tag: "Create with AI", desc: "با ترکیب کارگردانی خلاقانه و جدیدترین ابزارهای هوش مصنوعی، صحنه به صحنه ویدیوی اختصاصی تو متولد می‌شه." },
+              { num: "۰۴", pose: "gift", title: "واقعیتِ درخشان", tag: "Reimagine Reality", desc: "نتیجه؟ یه تیزر یا ریلز چشم‌گیر که دقیقاً هویت برندت رو فریاد می‌زنه و مخاطبت رو میخکوب می‌کنه." }
+            ]
+          },
+          portfolio: {
+            eyebrow: "آرشیو منتخب — ۱۳ پروژه",
+            heading: "نمونه‌کارهای ویدیویی",
+            categories: {
+              all: "همه", teaser: "تیزر تبلیغاتی", identity: "هویت برند",
+            },
+            ratios: { all: "همه", "9:16": "عمودی ۹:۱۶", horizontal: "افقی" },
+            empty: "پروژه‌ای با این فیلتر پیدا نشد."
+          },
+          modal: {
+            about: "درباره این برند", idea: "ایده و داستان پشت این کار", identity: "چطور هویت برند نشون داده شد",
+            prev: "پروژه قبلی", next: "پروژه بعدی", uploadLabel: "تست ویدیوی خودت",
+            placeholderHint: "برای تست، فایل ویدیوی خودت (MP4/MOV) رو انتخاب کن تا دقیقاً توی همین قاب پخش بشه.",
+            statusPlaceholder: "پیش‌نمایش گرافیکی", statusLocal: "در حال پخش ویدیوی شما", statusRemote: "در حال پخش ویدیوی پروژه"
+          },
+          about: {
+            eyebrow: "درباره رحی و استودیو",
+            heading: "جایی که خلاقیت، داستان‌گویی و هوش مصنوعی به هم می‌رسن",
+            p1: "من رحی‌ام؛ تمرکز اصلیم ساخت ویدیوهای خلاقانه، تیزرهای تبلیغاتی و نمایش هویت برند با هوش مصنوعیه. باور دارم هر برندی یه داستان منحصربه‌فرد داره که می‌شه به جذاب‌ترین شکل ممکن به تصویر کشیدش.",
+            p2: "در حال حاضر به همراه همسرم روی پروژه‌های خلاقانه و پیج اینستاگراممون کار می‌کنیم و اینجا همه‌ی تمرکزمون روی ویدیوهای هوش مصنوعیه؛ از اولین جرقه‌ی ایده تا فریم آخر.",
+            walkNote: "همیشه در حال حرکت بین ایده‌های تازه و ساخت دنیای اختصاصی برای برندها!",
+            moodTitle: "حالت‌های واقعی رحی (روی هرکدوم کلیک کن):",
+            moods: [
+              { name: "خنده از ته دل", msg: "وقتی اولین پیش‌نمایش ویدیو دقیقاً همون‌طوری که تو ذهنم بود از آب درمیاد!" },
+              { name: "لبخند آرام", msg: "آماده شنیدن داستان برندت و شروع یک همکاری گرم و صمیمی." },
+              { name: "هیجان‌زده!", msg: "لحظه‌ای که یک ایده خیلی خاص و ناب برای پروژه جدید به ذهنم می‌رسه!" },
+              { name: "شگفت‌زده", msg: "وای! دیدی این صحنه AI چه خروجی سینمایی و جادویی داد؟" },
+              { name: "در حال ایده‌پردازی", msg: "بذار ببینم چطور هویت برندت رو متفاوت و ماندگار نشون بدیم..." },
+              { name: "جدیت و وسواس", msg: "تا فریم به فریم دقیق و بی‌نقص نباشه، کار رو تحویل نمی‌دم!" },
+              { name: "تدوین نصفه‌شب", msg: "ساعت ۳ صبح، رندر نهایی و یک فنجان قهوه داغ پای لپ‌تاپ!" },
+              { name: "مغرور و راضی", msg: "وقتی تیزر نهایی هویت برندت رو دقیقاً فریاد می‌زنه!" }
+            ]
+          },
+          contact: {
+            eyebrow: "شروع همکاری",
+            heading: "بیا پروژه بعدی رو با هم بسازیم",
+            desc: "Imagine with Rehy — اگر برای برندت دنبال یه تیزر تبلیغاتی، ریلز خلاقانه یا ویدیوی هویت برند هستی، توی دایرکت اینستاگرام پیام بده؛ همون‌جا جوابت رو می‌دم 🧡",
+            igLabel: "پیج اینستاگرام",
+            behanceLabel: "بیهنس",
+            dmTitle: "ایده‌ات رو توی دایرکت بفرست",
+            dmText: "کوتاه بگو برندت چیه و چه ویدیویی توی ذهنته؛ ریلز عمودی، تیزر معرفی یا ویدیوی هویت برند. از همون‌جا با هم ادامه می‌دیم و ایده‌ات رو به واقعیت می‌رسونیم.",
+            dmBtn: "پیام در دایرکت اینستاگرام ✨"
+          },
+          footer: "© ۲۰۲۶ Reimagine by Rehy — تمامی حقوق محفوظ است."
+        },
+
+        en: {
+          prologue: {
+            skip: "Enter Site →",
+            hint: "Scroll with mouse wheel, swipe touchpad, or drag to explore",
+            enterBtn: "Step Into Rehy's World ✨",
+            scenes: [
+              { pose: "wave", anim: "anim-wave", badge: "01 • Hello!", title: "Hi! I'm Rehy...", sub: "Welcome to the studio where your brand's imagination comes alive." },
+              { pose: "sketchbook", anim: "anim-breathe", badge: "02 • Imagine", title: "Dreams don't just stay in your head...", sub: "We start with your raw spark and sketch out your brand's visual story." },
+              { pose: "moodboard", anim: "anim-breathe", badge: "03 • Plan & Brand DNA", title: "They're mapped out with intention", sub: "Every color, mood, and storyboard beat is crafted around your identity." },
+              { pose: "laptop", anim: "anim-breathe", badge: "04 • Create with AI", title: "Brought to life frame by frame", sub: "Blending creative art direction with cutting-edge AI cinema tools." },
+              { pose: "gift", anim: "anim-breathe", badge: "05 • Imagine with Rehy", title: "Ready to unwrap the reality?", sub: "Scroll once more or tap below to enter the portfolio!", final: true }
+            ]
+          },
+          nav: { slogan: "Imagine with Rehy", journey: "Journey", portfolio: "Portfolio", about: "About Rehy", contact: "Contact", replay: "Replay Intro ✨" },
+          hero: {
+            eyebrow: "Reimagine by Rehy • AI Video Studio",
+            prefix: "Imagine with Rehy —",
+            mid: "Where wild ideas are",
+            rotatingWords: ["dreamed up", "mapped out", "reimagined into reality"],
+            subtitle: "Here, your brand's raw spark is thoughtfully planned, art-directed, and transformed with AI into unforgettable vertical Reels and horizontal brand films.",
+            ctaPortfolio: "Explore Portfolio",
+            ctaReplay: "Replay Animated Intro",
+            tapHint: "Tap or click Rehy to see her live reactions ✨",
+            speeches: [
+              "Hi! I'm Rehy — ready to bring your ideas to life? ✨",
+              "Turning brand DNA into living AI videos! 🎬",
+              "What brand story should we direct next? 💡",
+              "Imagine with Rehy — from spark to reality! 🧡"
+            ]
+          },
+          journey: {
+            eyebrow: "The Creative Journey",
+            heading: "How Your Dream Becomes Reality",
+            sub: "Tap any stage below to see how a simple spark evolves into a bespoke brand video.",
+            nextBtn: "Next Step →",
+            steps: [
+              { num: "01", pose: "sketchbook", title: "Spark & Imagine", tag: "Imagine", desc: "It starts with a feeling or a wild dream. We sit down together, brainstorm freely, and uncover the core spark." },
+              { num: "02", pose: "moodboard", title: "Plan & Brand DNA", tag: "Strategy", desc: "Nothing here is random. We decode your brand identity, build a crisp storyboard, and map every visual beat." },
+              { num: "03", pose: "laptop", title: "Create with AI", tag: "AI Cinema", desc: "Blending creative direction with cutting-edge AI tools, your custom video comes alive frame by frame." },
+              { num: "04", pose: "gift", title: "Reimagine Reality", tag: "Launch", desc: "The result? A scroll-stopping teaser or Reel that radiates your brand identity and captivates your audience." }
+            ]
+          },
+          portfolio: {
+            eyebrow: "Selected Archive — 13 Projects",
+            heading: "Video Portfolio",
+            categories: {
+              all: "All", teaser: "Advertising Teaser", identity: "Brand Identity",
+            },
+            ratios: { all: "All", "9:16": "Vertical 9:16", horizontal: "Horizontal" },
+            empty: "No projects match this filter."
+          },
+          modal: {
+            about: "About the Brand", idea: "The Idea Behind It", identity: "Brand Identity Approach",
+            prev: "Previous", next: "Next", uploadLabel: "Preview Your Own Video",
+            placeholderHint: "Pick a local MP4/MOV file from your device to test how your actual video plays right inside this frame.",
+            statusPlaceholder: "Painterly placeholder", statusLocal: "Playing your local video", statusRemote: "Playing project video"
+          },
+          about: {
+            eyebrow: "About Rehy & Studio",
+            heading: "Where Imagination, Brand Storytelling & AI Meet",
+            p1: "I'm Rehy—specializing in AI-powered video production, commercial teasers, and visual brand storytelling. I believe every brand carries a distinct world waiting to be seen.",
+            p2: "Right now I'm collaborating closely with my husband to bring creative projects to life on Instagram, and this space is all about our AI video work — from the first spark of an idea to the final frame.",
+            walkNote: "Always on the move, carrying fresh concepts for the next brand world.",
+            moodTitle: "Rehy's Real Expressions (Tap any):",
+            moods: [
+              { name: "Pure Joy", msg: "When the very first AI video cut nails the vision!" },
+              { name: "Warm Welcome", msg: "Ready to hear your brand story and build together." },
+              { name: "Super Excited!", msg: "When a bold new creative hook suddenly clicks!" },
+              { name: "Mind Blown", msg: "Whoa—did that AI scene really just turn out that cinematic?!" },
+              { name: "Deep Thinking", msg: "Mapping out the most memorable angle for your brand..." },
+              { name: "Perfectionist Mode", msg: "No frame ships until every single detail feels right!" },
+              { name: "3 AM Rendering", msg: "Late-night final render powered by warm espresso." },
+              { name: "Proud & Ready", msg: "When the final Reel radiates your true brand DNA!" }
+            ]
+          },
+          contact: {
+            eyebrow: "Let's Collaborate",
+            heading: "Let's Create Your Next Project Together",
+            desc: "Imagine with Rehy — looking for an AI commercial teaser, vertical Reel, or brand identity film? Message me on Instagram and I'll reply right there 🧡",
+            igLabel: "Instagram Profile",
+            behanceLabel: "Behance",
+            dmTitle: "Send your idea by DM",
+            dmText: "Tell me briefly about your brand and the video you have in mind — a vertical Reel, a launch teaser, or a brand identity film. We'll take it from there and bring your idea to life.",
+            dmBtn: "Message on Instagram ✨"
+          },
+          footer: "© 2026 Reimagine by Rehy — All rights reserved."
+        }
+      },
+
+      projects: [
+        {
+          id: "01", aspect: "9:16", categories: ["teaser", "identity"], duration: "0:25",
+          videoUrl: "assets/mavara-cookie.mp4", poster: "assets/mavara-cookie-poster.jpg",
+          gradient: "radial-gradient(circle at 30% 25%, #F2C14E 0%, #E23B3B 55%, #4A2E22 100%)",
+          tags: ["AI Video", "Timelapse", "Advertising Teaser", "Brand Identity"],
+          fa: { title: "کوکی ماورا", about: "کوکی ماورا؛ برندی با لوگوتایپ بازیگوش فارسی و انگلیسی و پالت قرمز، هلویی و زرد.", idea: "آدم‌ها، ساعت‌ها و نوشیدنی‌ها عوض می‌شن، ولی طعم و حضور ماورا ثابت می‌مونه؛ یک تایم‌لپس شب و روز دور مغازه‌ی کوکی.", identity: "لوگوتایپ، رنگ‌ها و پترن چهارخانه‌ی برند در قاب‌های مختلف تکرار می‌شن تا ماورا در هر ساعت از روز همون ماورای همیشگی بمونه." },
+          en: { title: "Mavara Cookie", about: "Mavara Cookie — a playful cookie brand with bilingual lettering and a red, peach, and yellow palette.", idea: "People, hours, and drinks keep changing, while Mavara's taste and presence stay constant — a day-and-night timelapse around the cookie shop.", identity: "The logotype, brand colors, and checkered pattern return across every scene, so Mavara feels like Mavara at any hour." }
+        },
+        {
+          id: "02", aspect: "9:16", category: "identity", duration: "0:29",
+          videoUrl: "assets/pelake-yek.mp4", poster: "assets/pelake-yek-poster.jpg",
+          gradient: "radial-gradient(circle at 70% 30%, #D9B36C 0%, #1E2A38 55%, #0E3E42 100%)",
+          tags: ["AI Video", "Brand Identity", "Signage"],
+          fa: { title: "پلاک یک", about: "پلاک یک؛ هویتی با لوگوتایپ فارسی و انگلیسی و نشانه‌ای ساده و معمارانه.", idea: "تابلو، دفترچه‌ها، کارت‌ها و نقاط تماس برند در یک فضای داخلی گرم و معمارانه، یکی‌یکی جلوی دوربین میان.", identity: "تکرار نشانه و لوگوتایپ روی تابلو و اقلام چاپی، کنار چوب و نور طبیعی فضا، حس یکدست و ماندگار هویت رو می‌سازه." },
+          en: { title: "Pelake YEK", about: "Pelake YEK — an identity built on bilingual lettering and a simple, architectural mark.", idea: "The brand's signage, notebooks, cards, and touchpoints appear one by one inside a warm architectural interior.", identity: "The mark and logotype repeat across signage and printed pieces, set against wood and natural light for a calm, consistent presence." }
+        },
+        {
+          id: "03", aspect: "6:5", ratio: "horizontal", category: "identity", duration: "0:18",
+          videoUrl: "assets/kareno.mp4", poster: "assets/kareno-poster.jpg",
+          gradient: "radial-gradient(circle at 40% 70%, #D9B36C 0%, #4A2E22 55%, #14555A 100%)",
+          tags: ["AI Video", "Brand Identity", "Animation"],
+          fa: { title: "کارنو", about: "کارنو؛ هویت بصری معماری با لوگوتایپ فارسی زاویه‌دار و سیمبل K.", idea: "معمار نقاشانه با کلاه زرد روی ساختمان K-شکل نشسته و جرثقیل‌ها حروف KARENO رو سر جاشون پایین میارن.", identity: "فرم زاویه‌دار K از خود ساختمان میاد و مثلث طلایی نقطه‌ی تمرکز هویت می‌شه؛ دقیق و معمارانه، ولی گرم و داستانی." },
+          en: { title: "KARENO", about: "KARENO — an architectural identity with an angular Persian logotype and a K symbol.", idea: "A painterly architect in a yellow helmet sits atop a K-shaped building while cranes lower the KARENO letters into place.", identity: "The angular K grows out of the building itself, with the golden triangle as the identity's focal point — precise, yet warm and story-driven." }
+        },
+        {
+          id: "04", aspect: "9:16", category: "identity", duration: "0:25",
+          videoUrl: "assets/hoorchehr-studio.mp4", poster: "assets/hoorchehr-studio-poster.jpg",
+          gradient: "radial-gradient(circle at 30% 25%, #A8C686 0%, #F6EBD8 48%, #2B2B28 100%)",
+          tags: ["AI Video", "Brand Identity", "Wedding Film"],
+          fa: { title: "استودیو هورچهر", about: "استودیو هورچهر؛ استودیوی فیلم‌برداری عروسی با لوگوتایپ فارسی و هویت مشکی و کرم.", idea: "فیلم‌بردار وسط مراسم باغی مشغول کاره و بعد صندلی، آلبوم، بسته‌بندی، کلاکت و لپ‌تاپ برند یکی‌یکی جلوی دوربین میان.", identity: "لوگوتایپ و نشانه‌ی حلقه‌ی فیلم روی همه‌ی نقاط تماس تکرار می‌شن تا حضور هورچهر از روز مراسم تا تحویل آلبوم یکدست بمونه." },
+          en: { title: "Hoorchehr Studio", about: "Hoorchehr Studio — a wedding videography studio with Persian lettering and a black-and-cream identity.", idea: "A wedding videographer at work in a garden ceremony, followed by the studio's branded chair, album, packaging, clapperboard, and laptop.", identity: "The logotype and film-reel mark repeat across every touchpoint, keeping Hoorchehr present from the ceremony day to the album delivery." }
+        },
+        {
+          id: "05", aspect: "9:16", category: "identity", duration: "0:10",
+          videoUrl: "assets/nobyland.mp4", poster: "assets/nobyland-poster.jpg",
+          gradient: "radial-gradient(circle at 30% 25%, #A8C686 0%, #F6EBD8 48%, #5E7A52 100%)",
+          tags: ["AI Video", "Brand Identity", "Kids Playland"],
+          fa: { title: "نوبی‌لند", about: "نوبی‌لند؛ فضای بازی کودکان با لوگوتایپ فارسی و انگلیسی، ماسکوت جوانه‌ی سبز و پالت سبز ملایم و کرم.", idea: "دوربین از تابلوی راهنمای فضا شروع می‌کنه، از کوله، بطری و ظرف غذای برند و سرسره و استخر توپ می‌گذره و به لوگوتایپ روی دیوار چوبی می‌رسه.", identity: "ماسکوت جوانه، رنگ سبز و موتیف موج‌دار روی تابلوها و اقلام بچه‌ها تکرار می‌شن تا شعار «Play, Grow, Be Happy» در کل فضا حس بشه." },
+          en: { title: "Nobyland", about: "Nobyland — a children's playland identity with bilingual lettering, a green sprout mascot, and a soft green-and-cream palette.", idea: "The camera opens on the wayfinding signage, moves past the branded backpack, bottle, and lunchbox, the slide, and the ball pit, and lands on the logotype on the wooden wall.", identity: "The sprout mascot, green palette, and wavy motif repeat across signage and kids' gear, carrying the \"Play, Grow, Be Happy\" spirit through the whole space." }
+        },
+        {
+          id: "06", aspect: "9:16", category: "identity", duration: "0:10",
+          videoUrl: "assets/koosha-gym.mp4", poster: "assets/koosha-gym-poster.jpg",
+          gradient: "radial-gradient(circle at 50% 30%, #F2C14E 0%, #3A3A3A 55%, #141414 100%)",
+          tags: ["AI Video", "Brand Identity", "Gym"],
+          fa: { title: "کوشا جیم", about: "کوشا جیم؛ هویت باشگاه ورزشی با نشانه‌ی کتل‌بل و لوگوتایپ زرد و مشکی پرانرژی.", idea: "از تابلوی دیواری کوشا شروع می‌شه، از دمبل و نیمکت و حوله، دستگاه پیلاتس، کلاه برند، وزنه‌ها و شیکر می‌گذره و به تابلوی گرد بیرونی باشگاه می‌رسه.", identity: "نشانه‌ی کتل‌بل و زرد و مشکی برند روی تابلوها و اقلام باشگاه تکرار می‌شن تا قدرت و انرژی کوشا در هر قاب حس بشه." },
+          en: { title: "Koosha Gym", about: "Koosha Gym — a gym identity built on a kettlebell mark and a bold yellow-and-black logotype.", idea: "It opens on the KOOSHA wall sign, moves through dumbbells, bench and towel, the pilates reformer, branded cap, weight stack, and shaker, and ends on the round exterior sign.", identity: "The kettlebell mark and yellow-and-black palette repeat across signage and gym gear, so Koosha's strength and energy land in every frame." }
+        },
+        {
+          id: "07", aspect: "9:16", category: "identity", duration: "0:10",
+          videoUrl: "assets/lahijan-vet-clinic.mp4", poster: "assets/lahijan-vet-clinic-poster.jpg",
+          gradient: "radial-gradient(circle at 50% 30%, #D9B36C 0%, #1E4D3B 55%, #0E2E22 100%)",
+          tags: ["AI Video", "Brand Identity", "Veterinary Clinic"],
+          fa: { title: "کلینیک دامپزشکی لاهیجان", about: "کلینیک دامپزشکی لاهیجان؛ هویت سبز تیره و طلایی با نشانه‌ی کوه و پنجه.", idea: "از تابلوی کلینیک شروع می‌شه، از دفترچه و کلیپ‌بورد، سگ طلایی روی مبل سبز با کیف و پلاک حیوان، بسته‌ی غذا و ظرف، جعبه‌ی بسته‌بندی، قطره‌چکان‌ها و کارت‌های ویزیت می‌گذره و به کارت پایانی می‌رسه.", identity: "نشانه‌ی کوه و پنجه و سبز و طلایی برند روی تابلو و همه‌ی نقاط تماس تکرار می‌شن تا حس طبیعت و مراقبت لاهیجان در هر قاب بمونه." },
+          en: { title: "Lahijan Veterinary Clinic", about: "Lahijan Veterinary Clinic — a deep green and gold identity built on a mountain-and-paw symbol.", idea: "It opens on the clinic signage, moves through the notebook and clipboard, a golden retriever on the green sofa with a tote and pet tag, the food bag and bowl, packaging box, dropper bottles, and business cards, and ends on the end card.", identity: "The mountain-and-paw mark and the green-and-gold palette repeat across the signage and every touchpoint, carrying Lahijan's sense of nature and care through each frame." }
+        },
+        {
+          id: "08", aspect: "9:16", category: "identity", duration: "0:10",
+          videoUrl: "assets/sky-market-entrance.mp4", poster: "assets/sky-market-entrance-poster.jpg",
+          gradient: "radial-gradient(circle at 50% 30%, #8FC1F2 0%, #0E56B0 55%, #082F63 100%)",
+          tags: ["AI Video", "Brand Identity", "Supermarket"],
+          fa: { title: "اسکای مارکت — سردر فروشگاه", about: "اسکای مارکت؛ هویت آبی فروشگاه با لوگوتایپ فارسی و انگلیسی ابری و شعار «A pleasant purchase».", idea: "از سردر و ورودی فروشگاه شروع می‌شه، از ساک‌های خرید روی صندوق و چرخ‌های خرید می‌گذره و به کارکن تحویل می‌رسه که جعبه‌های برند رو توی ون می‌ذاره.", identity: "آبی برند، موتیف ابر و لوگوتایپ روی سردر، ساک‌ها، چرخ خرید، لباس کارکن و جعبه‌های تحویل تکرار می‌شن تا اسکای مارکت از ورودی تا دم در خونه همراهش باشه." },
+          en: { title: "Sky Market — Storefront", about: "Sky Market — a blue supermarket identity with cloud-topped bilingual lettering and the tagline \"A pleasant purchase\".", idea: "It opens on the storefront entrance, moves to the branded tote bags at checkout and the shopping carts, and ends with delivery staff loading branded boxes into a van.", identity: "The brand blue, cloud motif, and logotype repeat across the storefront, totes, carts, staff uniform, and delivery boxes, carrying Sky Market from the entrance all the way home." }
+        },
+        {
+          id: "09", aspect: "9:16", category: "identity", duration: "0:10",
+          videoUrl: "assets/sky-market-aisle.mp4", poster: "assets/sky-market-aisle-poster.jpg",
+          gradient: "radial-gradient(circle at 50% 30%, #BFE0FF 0%, #1273D6 55%, #0A3D7A 100%)",
+          tags: ["AI Video", "Brand Identity", "Wayfinding"],
+          fa: { title: "اسکای مارکت — داخل فروشگاه", about: "اسکای مارکت؛ هویت آبی فروشگاه با لوگوتایپ فارسی و انگلیسی ابری و شعار «A pleasant purchase».", idea: "از تابلوی آویز محصولات لبنی وسط راهروی فروشگاه شروع می‌شه، به سبد خرید پر از خوراکی می‌رسه و با تابلوی گرد بیرونی فروشگاه تموم می‌شه.", identity: "آبی برند، موتیف ابر و لوگوتایپ دوزبانه روی تابلوی راهنمای راهرو، سبد خرید و تابلوی گرد بیرونی تکرار می‌شن تا مسیر خرید از بیرون تا قفسه‌ها یکدست بمونه." },
+          en: { title: "Sky Market — In Store", about: "Sky Market — a blue supermarket identity with cloud-topped bilingual lettering and the tagline \"A pleasant purchase\".", idea: "It opens on the hanging dairy-products aisle sign, moves to a branded shopping basket full of groceries, and ends on the round exterior blade sign.", identity: "The brand blue, cloud motif, and bilingual logotype repeat across the aisle wayfinding, the basket, and the round exterior sign, keeping the shopping journey consistent from street to shelf." }
+        },
+        {
+          id: "10", aspect: "9:16", category: "identity", duration: "0:20",
+          videoUrl: "assets/zhaal-coffee.mp4", poster: "assets/zhaal-coffee-poster.jpg",
+          gradient: "radial-gradient(circle at 50% 30%, #C89B6A 0%, #B03A2E 55%, #2E7D4F 100%)",
+          tags: ["AI Video", "Brand Identity", "Coffee Shop"],
+          fa: { title: "قهوه ژال", about: "قهوه ژال؛ هویت قرمز و سبز کافه با لوگوتایپ فارسی و انگلیسی بیضی و نشانه‌ی سه دانه‌ی قهوه.", idea: "از پاکت قهوه روی پیشخوان شروع می‌شه، از لیوان‌های سبز و قرمز و کروسان، ساک خرید و جعبه‌ی قرمز، فنجان لاته و شیشه‌ی دانه‌ی قهوه می‌گذره و با لیوان قرمز در دست، جلوی تابلوی کافه تموم می‌شه.", identity: "لوگوتایپ بیضی و نشانه‌ی دانه‌ی قهوه روی پاکت، لیوان‌ها، ساک و تابلوی سردر تکرار می‌شن و قرمز و سبز برند در هر قاب کنار هم می‌نشینن." },
+          en: { title: "Zhaal Coffee", about: "Zhaal Coffee — a red-and-green café identity with oval bilingual lettering and a three-bean coffee mark.", idea: "It opens on the coffee bag at the counter, moves through the green and red takeaway cups with a croissant, the shopping bag and red box, a latte cup beside the bean jar, and ends with the red cup held up in front of the café signage.", identity: "The oval logotype and coffee-bean mark repeat across the bag, cups, shopping bag, and storefront sign, with the brand red and green paired in every frame." }
+        },
+        {
+          id: "11", aspect: "9:16", category: "identity", duration: "0:09",
+          videoUrl: "assets/azadeh-eghbali-trimmed.mp4", poster: "assets/azadeh-eghbali-poster.jpg",
+          gradient: "radial-gradient(circle at 50% 30%, #D8CDBB 0%, #22355C 55%, #101A2E 100%)",
+          tags: ["AI Video", "Brand Identity", "Beauty Salon"],
+          fa: { title: "سالن زیبایی آزاده اقبالی", about: "سالن زیبایی آزاده اقبالی؛ هویت سرمه‌ای و کرم با مونوگرام خوشنویسانه‌ی AE.", idea: "از ورودی سالن و تابلوی سرمه‌ای شروع می‌شه، از کارت‌های ویزیت و خودکار برند روی پیشخوان و سشوار کشیدن موی مشتری می‌گذره و روی ست محصولات برند تموم می‌شه.", identity: "مونوگرام AE روی شیشه‌ی ورودی، تابلو، کارت‌ها و خودکار تکرار می‌شه تا امضای شخصی آزاده اقبالی در کل تجربه‌ی سالن حاضر باشه." },
+          en: { title: "Azadeh Eghbali Beauty Salon", about: "Azadeh Eghbali Beauty Salon — a navy-and-cream identity built on a calligraphic AE monogram.", idea: "It opens on the salon entrance and navy sign, moves to the branded business cards and pen on the counter and a blow-dry in progress, and ends on the branded product set.", identity: "The AE monogram repeats across the glass entrance, signage, cards, and pen, keeping Azadeh Eghbali's personal signature present through the whole salon experience." }
+        },
+        {
+          id: "12", aspect: "9:16", category: "identity", duration: "0:21",
+          videoUrl: "assets/fahim-sazeh.mp4", poster: "assets/fahim-sazeh-poster.jpg",
+          gradient: "radial-gradient(circle at 50% 30%, #F5C400 0%, #3A3A3A 55%, #111111 100%)",
+          tags: ["AI Video", "Brand Identity", "Construction"],
+          fa: { title: "فهیم سازه", about: "فهیم سازه؛ هویت زرد و مشکی ساختمانی با نشانه‌ی سپر و حرف F.", idea: "از تابلوی زرد و مشکی روی دیوار بتنی شروع می‌شه، از کاپشن و کلاه ایمنی برند با نقشه‌های فنی می‌گذره، کارگر وارد اسکلت فلزی ساختمان می‌شه و ویدیو با دستگاه رول‌فرمینگ و اتصالات پیچ‌ومهره‌ای سازه ادامه پیدا می‌کنه.", identity: "نشانه‌ی سپر F و ترکیب زرد و مشکی روی تابلو، لباس کار و کلاه ایمنی تکرار می‌شن تا فهیم سازه از دفتر تا قلب کارگاه، محکم و یکدست دیده بشه." },
+          en: { title: "Fahim Sazeh", about: "Fahim Sazeh — a yellow-and-black construction identity built on a shield F mark.", idea: "It opens on the yellow-and-black sign against a concrete wall, moves to the branded work jacket and helmet with technical blueprints, follows a worker into the steel-frame site, and continues through the roll-forming machine and bolted steel connections.", identity: "The shield F mark and yellow-and-black palette repeat across the signage, workwear, and helmet, keeping Fahim Sazeh strong and consistent from the office to the heart of the site." }
+        },
+        {
+          id: "13", aspect: "9:16", category: "identity", duration: "0:20",
+          videoUrl: "assets/hemad-zahedi-jewellery.mp4", poster: "assets/hemad-zahedi-jewellery-poster.jpg",
+          gradient: "radial-gradient(circle at 50% 30%, #D9B36C 0%, #16263F 55%, #0A1424 100%)",
+          tags: ["AI Video", "Brand Identity", "Jewellery"],
+          fa: { title: "جواهری حماد زاهدی", about: "جواهری حماد زاهدی؛ هویت سرمه‌ای و طلایی جواهری با مونوگرام خوشنویسانه‌ی H.", idea: "از ساک خرید، جعبه‌ی هدیه و کارت سرمه‌ای با چاپ طلایی شروع می‌شه، از پلاک طلایی سردر و جعبه‌ی مهرموم‌شده می‌گذره و با تبدیل چنگال نقره‌ی مزین به انگشتر رز تموم می‌شه.", identity: "مونوگرام H و ترکیب سرمه‌ای و طلایی روی بسته‌بندی، کارت و پلاک سردر تکرار می‌شن تا حس لوکس و امضای شخصی برند در هر قاب حاضر باشه." },
+          en: { title: "Hemad Zahedi Jewellery", about: "Hemad Zahedi Jewellery — a navy-and-gold jewellery identity built on a calligraphic H monogram.", idea: "It opens on the navy shopping bag, gift box, and card with gold lettering, moves to the gold storefront plaque and wax-sealed box, and ends as an ornate silver fork transforms into a rose ring.", identity: "The H monogram and navy-and-gold palette repeat across the packaging, card, and storefront plaque, keeping the brand's luxury and personal signature present in every frame." }
+        }
+      ]
+    };
+
+    /* =========================================================================
+       2. EMBEDDED REAL CHARACTER ARTWORK (100% SELF-CONTAINED — ZERO EXTERNAL DEPS)
+       ========================================================================= */
+    const EMBEDDED_ASSETS = {
+      "hero": "assets/hero.webp",
+      "avatar": "assets/avatar.webp",
+      "poses": {
+            "wave": "assets/wave.webp",
+            "laptop": "assets/laptop.webp",
+            "sketchbook": "assets/sketchbook.webp",
+            "moodboard": "assets/moodboard.webp",
+            "gift": "assets/gift.webp",
+            "walk": "assets/walk.webp"
+      },
+      "expressions": [
+            "assets/expression-0.webp",
+            "assets/expression-1.webp",
+            "assets/expression-2.webp",
+            "assets/expression-3.webp",
+            "assets/expression-4.webp",
+            "assets/expression-5.webp",
+            "assets/expression-6.webp",
+            "assets/expression-7.webp"
+      ]
+};
+
+    /* =========================================================================
+       3. APPLICATION STATE & LOGIC
+       ========================================================================= */
+    const state = {
+      lang: "fa",
+      prologueOpen: true,
+      prologueStep: 0,
+      wheelLock: false,
+      rotatingIdx: 0,
+      speechIdx: 0,
+      activeStage: 0,
+      category: "all",
+      ratio: "all",
+      activeMoodIdx: 0,
+      activeProjectIdx: null,
+      localVideoUrl: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    // A project may belong to more than one category (e.g. Mavara Cookie:
+    // advertising teaser + brand identity); older entries use a single `category`.
+    const projectCategories = (p) => p.categories || [p.category];
+    const categoryLabel = (p, labels) => projectCategories(p).map(c => labels[c]).join(" • ");
+
+    // Hydrate static embedded character images once
+    $("prologue-avatar").src = EMBEDDED_ASSETS.avatar;
+    $("nav-avatar").src = EMBEDDED_ASSETS.avatar;
+    $("hero-portrait-img").src = EMBEDDED_ASSETS.hero;
+    $("hero-reaction-img").src = EMBEDDED_ASSETS.expressions[1];
+    $("about-walk-img").src = EMBEDDED_ASSETS.poses.walk;
+
+    function renderPrologue() {
+      const p = SITE_CONFIG.ui[state.lang].prologue;
+      $("prologue-skip").textContent = p.skip;
+      $("prologue-hint").textContent = p.hint;
+
+      $("prologue-scenes").innerHTML = p.scenes.map((s, i) => {
+        const cls = i === state.prologueStep ? "active" : (i < state.prologueStep ? "past" : "");
+        const glow = s.pose === "gift"
+          ? `<div class="absolute inset-0 rounded-full pointer-events-none" style="background:radial-gradient(circle, rgba(255,224,145,0.48) 0%, transparent 64%); animation: giftGlow 2.4s ease-in-out infinite;"></div>`
+          : (s.pose === "laptop"
+            ? `<div class="absolute inset-0 rounded-full pointer-events-none" style="background:radial-gradient(circle, rgba(168,198,134,0.34) 0%, transparent 62%); animation: giftGlow 2.8s ease-in-out infinite;"></div>`
+            : "");
+        return `
+          <div class="prologue-scene ${cls}">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-center w-full">
+              <div class="md:col-span-5 flex justify-center relative">
+                ${glow}
+                <img src="${EMBEDDED_ASSETS.poses[s.pose]}" alt="${s.title}"
+                     class="${s.anim} w-56 h-72 sm:w-64 sm:h-80 md:w-72 md:h-96 object-contain drop-shadow-2xl relative z-10" />
+              </div>
+              <div class="md:col-span-7 text-center md:text-start space-y-4 px-2">
+                <span class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold"
+                      style="background: rgba(168,198,134,0.22); color: var(--frog);">${s.badge}</span>
+                <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold font-display leading-tight">${s.title}</h2>
+                <p class="text-sm sm:text-lg opacity-85 leading-relaxed max-w-xl mx-auto md:mx-0">${s.sub}</p>
+                ${s.final ? `<button type="button" onclick="dismissPrologue()" class="btn-orange px-8 py-3.5 rounded-full text-sm sm:text-base font-extrabold cursor-pointer mt-2">${p.enterBtn}</button>` : ""}
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+
+      $("prologue-dots").innerHTML = p.scenes.map((_, i) => `
+        <button type="button" onclick="goStep(${i})" aria-label="Step ${i+1}"
+          class="h-2.5 rounded-full transition-all cursor-pointer"
+          style="width:${i === state.prologueStep ? '32px' : '10px'}; background:${i === state.prologueStep ? 'var(--orange)' : 'rgba(246,235,216,0.35)'};"></button>
+      `).join("");
+    }
+
+    function goStep(n) {
+      const len = SITE_CONFIG.ui[state.lang].prologue.scenes.length;
+      if (n >= len) { dismissPrologue(); return; }
+      if (n < 0) return;
+      state.prologueStep = n;
+      renderPrologue();
+    }
+
+    function dismissPrologue() {
+      state.prologueOpen = false;
+      $("prologue").classList.add("dismissed");
+      document.body.classList.remove("prologue-locked");
+    }
+
+    function openPrologue() {
+      state.prologueOpen = true;
+      state.prologueStep = 0;
+      $("prologue").classList.remove("dismissed");
+      document.body.classList.add("prologue-locked");
+      window.scrollTo({ top: 0 });
+      renderPrologue();
+    }
+
+    // Mouse Wheel & Trackpad/Touchpad Scroll Handler
+    let wheelAccum = 0;
+    window.addEventListener("wheel", (e) => {
+      if (!state.prologueOpen) return;
+      e.preventDefault();
+      if (state.wheelLock) return;
+      wheelAccum += e.deltaY;
+      if (Math.abs(wheelAccum) >= 42) {
+        const dir = wheelAccum > 0 ? 1 : -1;
+        wheelAccum = 0;
+        state.wheelLock = true;
+        goStep(state.prologueStep + dir);
+        setTimeout(() => { state.wheelLock = false; }, 520);
+      }
+    }, { passive: false });
+
+    // Touch Swipe Handler for Mobile & Tablet
+    let touchY = null;
+    $("prologue").addEventListener("touchstart", (e) => { touchY = e.touches[0].clientY; }, { passive: true });
+    $("prologue").addEventListener("touchend", (e) => {
+      if (touchY === null || !state.prologueOpen) return;
+      const dy = touchY - e.changedTouches[0].clientY;
+      touchY = null;
+      if (Math.abs(dy) > 36) goStep(state.prologueStep + (dy > 0 ? 1 : -1));
+    }, { passive: true });
+
+    // Keyboard Arrows inside Prologue
+    window.addEventListener("keydown", (e) => {
+      if (!state.prologueOpen) return;
+      if (e.key === "ArrowDown" || e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); goStep(state.prologueStep + 1); }
+      if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); goStep(state.prologueStep - 1); }
+      if (e.key === "Escape") dismissPrologue();
+    });
+
+    function renderAll() {
+      const t = SITE_CONFIG.ui[state.lang];
+      const isRtl = state.lang === "fa";
+
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = isRtl ? "rtl" : "ltr";
+      $("lang-fa").style.opacity = isRtl ? "1" : "0.52";
+      $("lang-en").style.opacity = !isRtl ? "1" : "0.52";
+
+      $("nav-slogan").textContent = t.nav.slogan;
+      $("nav-journey").textContent = t.nav.journey;
+      $("nav-portfolio").textContent = t.nav.portfolio;
+      $("nav-about").textContent = t.nav.about;
+      $("nav-contact").textContent = t.nav.contact;
+      $("replay-intro").textContent = t.nav.replay;
+
+      $("hero-eyebrow").textContent = t.hero.eyebrow;
+      $("hero-prefix").textContent = t.hero.prefix;
+      $("hero-mid").textContent = t.hero.mid;
+      $("hero-rotating").textContent = t.hero.rotatingWords[state.rotatingIdx % t.hero.rotatingWords.length];
+      $("hero-subtitle").textContent = t.hero.subtitle;
+      $("hero-cta-portfolio").textContent = t.hero.ctaPortfolio;
+      $("hero-cta-replay").textContent = t.hero.ctaReplay;
+      $("hero-tap-hint").textContent = t.hero.tapHint;
+      $("hero-speech").textContent = t.hero.speeches[state.speechIdx % t.hero.speeches.length];
+
+      $("journey-eyebrow").textContent = t.journey.eyebrow;
+      $("journey-heading").textContent = t.journey.heading;
+      $("journey-sub").textContent = t.journey.sub;
+      $("journey-next-btn").textContent = t.journey.nextBtn;
+      renderJourney();
+
+      $("portfolio-eyebrow").textContent = t.portfolio.eyebrow;
+      $("portfolio-heading").textContent = t.portfolio.heading;
+      $("portfolio-empty-text").textContent = t.portfolio.empty;
+      renderFilters();
+      renderPortfolio();
+
+      $("about-eyebrow").textContent = t.about.eyebrow;
+      $("about-heading").textContent = t.about.heading;
+      $("about-p1").textContent = t.about.p1;
+      $("about-p2").textContent = t.about.p2;
+      $("about-walk-note").textContent = t.about.walkNote;
+      $("mood-title").textContent = t.about.moodTitle;
+      renderMoodBoard();
+
+      $("contact-eyebrow").textContent = t.contact.eyebrow;
+      $("contact-heading").textContent = t.contact.heading;
+      $("contact-desc").textContent = t.contact.desc;
+      $("contact-ig-label").textContent = t.contact.igLabel;
+      $("contact-ig-handle").textContent = SITE_CONFIG.brand.instagramHandle;
+      $("contact-ig-link").href = SITE_CONFIG.brand.instagramUrl;
+      $("contact-behance-label").textContent = t.contact.behanceLabel;
+      $("contact-behance-link").href = SITE_CONFIG.brand.behanceUrl;
+      $("contact-dm-link").href = SITE_CONFIG.brand.instagramDmUrl;
+      $("dm-title").textContent = t.contact.dmTitle;
+      $("dm-text").textContent = t.contact.dmText;
+      $("dm-btn").textContent = t.contact.dmBtn;
+
+      $("footer-copy").textContent = t.footer;
+      renderPrologue();
+
+      if (state.activeProjectIdx !== null) {
+        populateModal(state.activeProjectIdx, false);
+      }
+    }
+
+    function renderJourney() {
+      const steps = SITE_CONFIG.ui[state.lang].journey.steps;
+      $("journey-step-counter").textContent = `${state.activeStage + 1} / ${steps.length}`;
+      $("journey-grid").innerHTML = steps.map((step, i) => {
+        const isActive = i === state.activeStage;
+        return `
+          <div class="stage-card p-5 flex flex-col justify-between gap-3 ${isActive ? "active-stage" : ""}" data-stage="${i}">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full"
+                    style="background:${isActive ? "var(--orange)" : "rgba(168,198,134,0.35)"}; color:${isActive ? "#fff" : "var(--teal)"};">
+                ${step.num}
+              </span>
+              <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--brown-muted);">${step.tag}</span>
+            </div>
+
+            <div class="my-1 flex justify-center rounded-2xl py-2" style="background: radial-gradient(circle, rgba(20,85,90,0.92), rgba(12,57,61,0.98));">
+              <img src="${EMBEDDED_ASSETS.poses[step.pose]}" alt="${step.title}"
+                   class="w-36 h-48 object-contain ${isActive ? 'anim-breathe' : ''}" />
+            </div>
+
+            <div>
+              <h3 class="text-lg font-extrabold font-display mb-1.5" style="color: var(--brown);">${step.title}</h3>
+              <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--brown-soft);">${step.desc}</p>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderFilters() {
+      const t = SITE_CONFIG.ui[state.lang].portfolio;
+      const cats = ["all", "teaser", "identity"];
+      $("category-filters").innerHTML = cats.map(c => `
+        <button type="button" data-cat="${c}" class="filter-pill px-4 py-2 rounded-full text-xs font-bold cursor-pointer ${state.category === c ? "active" : ""}">
+          ${t.categories[c]}
+        </button>
+      `).join("");
+
+      const ratios = ["all", "9:16", "horizontal"];
+      $("ratio-filters").innerHTML = ratios.map(r => `
+        <button type="button" data-ratio="${r}" class="px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer transition-colors"
+          style="${state.ratio === r ? "background: var(--orange); color: white;" : "color: var(--brown-soft);"}">
+          ${t.ratios[r]}
+        </button>`).join("");
+    }
+
+    function renderPortfolio() {
+      const t = SITE_CONFIG.ui[state.lang].portfolio;
+      const filtered = SITE_CONFIG.projects.filter(p =>
+        (state.category === "all" || projectCategories(p).includes(state.category)) &&
+        (state.ratio === "all" || (p.ratio || p.aspect) === state.ratio)
+      );
+
+      if (filtered.length === 0) {
+        $("portfolio-grid").innerHTML = "";
+        $("portfolio-empty").classList.remove("hidden");
+        return;
+      }
+      $("portfolio-empty").classList.add("hidden");
+
+      $("portfolio-grid").innerHTML = filtered.map(p => {
+        const c = p[state.lang];
+        const isWide = p.aspect === "16:9";
+        return `
+          <article class="video-card ${isWide ? "card-wide" : "card-reel"} group flex flex-col" data-pid="${p.id}">
+            <div class="relative w-full overflow-hidden ${isWide ? "ratio-16-9" : (p.aspect === "6:5" ? "ratio-6-5" : "ratio-9-16")} flex items-center justify-center" style="background: #103A3E;">
+              ${p.poster
+                ? `<img src="${p.poster}" alt="${c.title}" loading="lazy" draggable="false" class="project-poster absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />`
+                : `<div class="video-thumb-ambient" style="background: ${p.gradient};"></div>`}
+              <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between z-10">
+                <span class="px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-md text-[11px] font-bold text-white">${p.id}</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-md text-[11px] font-bold text-white">${p.aspect}</span>
+                  <span class="px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-md text-[11px] text-white/90">${p.duration}</span>
+                </div>
+              </div>
+              <div class="relative z-10 w-14 h-14 rounded-full flex items-center justify-center text-white shadow-lg transition-transform duration-300 group-hover:scale-110"
+                   style="background: rgba(232, 132, 60, 0.94);">
+                <svg class="w-5 h-5 ms-0.5" fill="currentColor" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              </div>
+            </div>
+            <div class="p-4 sm:p-5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <h3 class="text-sm sm:text-base font-extrabold leading-snug" style="color: var(--brown);">${c.title}</h3>
+                <p class="text-xs font-semibold mt-0.5" style="color: var(--teal);">${categoryLabel(p, t.categories)}</p>
+              </div>
+              <span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0"
+                    style="background: rgba(168,198,134,0.35); color: var(--teal);">↗</span>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function renderMoodBoard() {
+      const moods = SITE_CONFIG.ui[state.lang].about.moods;
+      const active = moods[state.activeMoodIdx];
+      const big = $("mood-big-img");
+      big.src = EMBEDDED_ASSETS.expressions[state.activeMoodIdx];
+      big.classList.remove("anim-pop");
+      void big.offsetWidth;
+      big.classList.add("anim-pop");
+
+      $("mood-name").textContent = active.name;
+      $("mood-message").textContent = active.msg;
+
+      $("mood-grid").innerHTML = moods.map((m, i) => `
+        <button type="button" data-mood="${i}" title="${m.name}"
+          class="p-2 rounded-2xl flex flex-col items-center justify-center cursor-pointer transition-all hover:scale-105"
+          style="${i === state.activeMoodIdx
+            ? "background: rgba(232, 132, 60, 0.34); border: 1.5px solid var(--orange); transform: scale(1.04);"
+            : "background: rgba(246, 235, 216, 0.08); border: 1.5px solid transparent;"}">
+          <img src="${EMBEDDED_ASSETS.expressions[i]}" alt="${m.name}" class="w-14 h-14 object-contain" />
+        </button>`).join("");
+    }
+
+    function openModal(pid) {
+      const idx = SITE_CONFIG.projects.findIndex(p => p.id === pid);
+      if (idx === -1) return;
+      state.activeProjectIdx = idx;
+      populateModal(idx, true);
+      $("project-modal").classList.add("open");
+      $("project-modal").setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      $("project-modal").classList.remove("open");
+      $("project-modal").setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      state.activeProjectIdx = null;
+      $("modal-video-player").pause();
+      if (state.localVideoUrl) { URL.revokeObjectURL(state.localVideoUrl); state.localVideoUrl = null; }
+      $("local-video-input").value = "";
+    }
+
+    function populateModal(idx, resetVideo = true) {
+      const p = SITE_CONFIG.projects[idx];
+      const c = p[state.lang];
+      const tm = SITE_CONFIG.ui[state.lang].modal;
+      const tc = SITE_CONFIG.ui[state.lang].portfolio.categories;
+
+      const isWide = p.aspect === "16:9";
+      $("modal-video-frame").className = isWide
+        ? "relative w-full aspect-video max-h-[58vh] flex items-center justify-center overflow-hidden rounded-2xl bg-black/40 border border-white/15"
+        : (p.aspect === "6:5"
+          ? "relative w-full aspect-[674/560] max-h-[62vh] flex items-center justify-center overflow-hidden rounded-2xl bg-black/40 border border-white/15"
+          : "relative h-[54vh] sm:h-[66vh] aspect-[9/16] max-w-full flex items-center justify-center overflow-hidden rounded-2xl bg-black/40 border border-white/15");
+
+      if (resetVideo) {
+        $("modal-video-player").pause();
+        if (state.localVideoUrl) { URL.revokeObjectURL(state.localVideoUrl); state.localVideoUrl = null; }
+        $("local-video-input").value = "";
+        if (p.videoUrl) {
+          const player = $("modal-video-player");
+          player.src = p.videoUrl;
+          if (p.poster) player.poster = p.poster; else player.removeAttribute("poster");
+          player.muted = false;
+          player.classList.remove("hidden");
+          $("modal-placeholder").classList.add("hidden");
+          $("modal-upload-wrap").classList.add("hidden");
+          $("modal-video-status").textContent = tm.statusRemote;
+          player.play().catch(() => {});
+        } else {
+          $("modal-video-player").removeAttribute("src");
+          $("modal-video-player").removeAttribute("poster");
+          $("modal-video-player").classList.add("hidden");
+          $("modal-placeholder").classList.remove("hidden");
+          $("modal-upload-wrap").classList.remove("hidden");
+          $("modal-video-status").textContent = tm.statusPlaceholder;
+        }
+      }
+
+      $("modal-placeholder-bg").style.background = p.gradient;
+      $("modal-placeholder-ratio").textContent = `${p.aspect} • ${p.duration}`;
+      $("modal-placeholder-title").textContent = c.title;
+      $("modal-placeholder-hint").textContent = tm.placeholderHint;
+      $("modal-upload-label").textContent = tm.uploadLabel;
+
+      $("modal-id").textContent = `#${p.id}`;
+      $("modal-cat").textContent = categoryLabel(p, tc);
+      $("modal-title").textContent = c.title;
+      $("modal-tags").innerHTML = p.tags.map(tag =>
+        `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold" style="background: rgba(168,198,134,0.35); color: var(--teal);">${tag}</span>`
+      ).join("");
+
+      $("m-lbl-about").textContent = tm.about;
+      $("m-txt-about").textContent = c.about;
+      $("m-lbl-idea").textContent = tm.idea;
+      $("m-txt-idea").textContent = c.idea;
+      $("m-lbl-identity").textContent = tm.identity;
+      $("m-txt-identity").textContent = c.identity;
+      $("modal-prev").textContent = tm.prev;
+      $("modal-next").textContent = tm.next;
+    }
+
+    function spawnSparkles(container) {
+      const icons = ["✨", "🧡", "🎬", "⭐", "🐸"];
+      for (let i = 0; i < 6; i++) {
+        const sp = document.createElement("span");
+        sp.className = "sparkle-particle";
+        sp.textContent = icons[i % icons.length];
+        sp.style.left = "50%";
+        sp.style.top = "45%";
+        sp.style.setProperty("--tx", `${(Math.random() - 0.5) * 190}px`);
+        sp.style.setProperty("--ty", `${(Math.random() - 0.7) * 150}px`);
+        container.appendChild(sp);
+        setTimeout(() => sp.remove(), 900);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      $("toast-text").textContent = msg;
+      $("toast").classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2500);
+    }
+
+    // Rotating Hero Words
+    setInterval(() => {
+      const el = $("hero-rotating");
+      el.classList.add("out");
+      setTimeout(() => {
+        const words = SITE_CONFIG.ui[state.lang].hero.rotatingWords;
+        state.rotatingIdx = (state.rotatingIdx + 1) % words.length;
+        el.textContent = words[state.rotatingIdx];
+        el.classList.remove("out");
+      }, 300);
+    }, 2800);
+
+    // 2.5D Mouse Parallax on Real Hero Portrait
+    const heroStage = $("hero-rehy-stage"), heroWrap = $("hero-parallax-wrap");
+    heroStage.addEventListener("mousemove", (e) => {
+      const r = heroStage.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      heroWrap.style.transform = `perspective(760px) rotateY(${nx * 14}deg) rotateX(${-ny * 14}deg) translate(${nx * 10}px, ${ny * 10}px)`;
+    });
+    heroStage.addEventListener("mouseleave", () => { heroWrap.style.transform = ""; });
+
+    // Click/Tap Rehy -> Pop real transparent expression + speech + sparkles
+    const reactionCycle = [0, 2, 3, 7];
+    heroStage.addEventListener("click", () => {
+      const speeches = SITE_CONFIG.ui[state.lang].hero.speeches;
+      state.speechIdx = (state.speechIdx + 1) % speeches.length;
+      $("hero-speech").textContent = speeches[state.speechIdx];
+      const rImg = $("hero-reaction-img");
+      rImg.src = EMBEDDED_ASSETS.expressions[reactionCycle[state.speechIdx % reactionCycle.length]];
+      rImg.classList.remove("anim-pop");
+      void rImg.offsetWidth;
+      rImg.classList.add("anim-pop");
+      spawnSparkles(heroStage);
+    });
+
+    // Event Listeners
+    const toggleLang = () => { state.lang = state.lang === "fa" ? "en" : "fa"; renderAll(); };
+    $("lang-toggle").addEventListener("click", toggleLang);
+    $("prologue-lang").addEventListener("click", toggleLang);
+    $("prologue-skip").addEventListener("click", dismissPrologue);
+    $("replay-intro").addEventListener("click", openPrologue);
+    $("hero-cta-replay").addEventListener("click", openPrologue);
+
+    $("journey-grid").addEventListener("click", (e) => {
+      const card = e.target.closest("[data-stage]");
+      if (!card) return;
+      state.activeStage = Number(card.getAttribute("data-stage"));
+      renderJourney();
+    });
+    $("journey-next-btn").addEventListener("click", () => {
+      state.activeStage = (state.activeStage + 1) % 4;
+      renderJourney();
+    });
+
+    $("category-filters").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      state.category = btn.getAttribute("data-cat");
+      renderFilters(); renderPortfolio();
+    });
+    $("ratio-filters").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-ratio]");
+      if (!btn) return;
+      state.ratio = btn.getAttribute("data-ratio");
+      renderFilters(); renderPortfolio();
+    });
+    $("portfolio-grid").addEventListener("click", (e) => {
+      const card = e.target.closest("[data-pid]");
+      if (!card) return;
+      openModal(card.getAttribute("data-pid"));
+    });
+
+    // Download deterrents: block right-click / long-press save on videos and project posters.
+    // (Deterrent only — playback, sound, and fullscreen are untouched.)
+    document.addEventListener("contextmenu", (e) => {
+      if (e.target.closest && e.target.closest("video, .project-poster")) e.preventDefault();
+    });
+    document.addEventListener("dragstart", (e) => {
+      if (e.target.closest && e.target.closest(".project-poster")) e.preventDefault();
+    });
+    const modalPlayer = $("modal-video-player");
+    modalPlayer.disablePictureInPicture = true;
+    if (modalPlayer.controlsList) {
+      try { modalPlayer.controlsList.add("nodownload"); modalPlayer.controlsList.add("noremoteplayback"); } catch (err) {}
+    }
+
+    $("modal-close").addEventListener("click", closeModal);
+    $("project-modal").addEventListener("click", (e) => { if (e.target === $("project-modal")) closeModal(); });
+    $("modal-prev").addEventListener("click", () => {
+      state.activeProjectIdx = (state.activeProjectIdx - 1 + SITE_CONFIG.projects.length) % SITE_CONFIG.projects.length;
+      populateModal(state.activeProjectIdx, true);
+    });
+    $("modal-next").addEventListener("click", () => {
+      state.activeProjectIdx = (state.activeProjectIdx + 1) % SITE_CONFIG.projects.length;
+      populateModal(state.activeProjectIdx, true);
+    });
+
+    $("local-video-input").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (state.localVideoUrl) URL.revokeObjectURL(state.localVideoUrl);
+      state.localVideoUrl = URL.createObjectURL(file);
+      $("modal-video-player").src = state.localVideoUrl;
+      $("modal-video-player").classList.remove("hidden");
+      $("modal-placeholder").classList.add("hidden");
+      $("modal-video-status").textContent = SITE_CONFIG.ui[state.lang].modal.statusLocal;
+      $("modal-video-player").play().catch(() => {});
+    });
+
+    $("mood-grid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-mood]");
+      if (!btn) return;
+      state.activeMoodIdx = Number(btn.getAttribute("data-mood"));
+      renderMoodBoard();
+    });
+
+    const revealEls = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); } });
+      }, { threshold: 0, rootMargin: "0px 0px 12% 0px" });
+      revealEls.forEach(el => observer.observe(el));
+      setTimeout(() => revealEls.forEach(el => el.classList.add("visible")), 2500);
+    } else {
+      revealEls.forEach(el => el.classList.add("visible"));
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
